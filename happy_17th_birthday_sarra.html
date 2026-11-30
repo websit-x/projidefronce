@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 17th Birthday Sarra ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Cairo for Arabic Letter & Quranic Duas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Confetti & Tone.js -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        ar: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 45%, #fce7f3 100%);
+            color: #4c0519;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Screen vibration effect */
+        @keyframes screenVibrate {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-2.5px, 1.5px) rotate(-0.4deg); }
+            40% { transform: translate(2.5px, -1.5px) rotate(0.4deg); }
+            60% { transform: translate(-2px, -1.5px) rotate(-0.3deg); }
+            80% { transform: translate(2px, 1.5px) rotate(0.3deg); }
+        }
+        .vibrating {
+            animation: screenVibrate 0.16s infinite;
+        }
+
+        /* Falling Rose Petals */
+        .petal {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            animation: fallPetal linear infinite;
+            opacity: 0.75;
+        }
+        @keyframes fallPetal {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.85; }
+            100% { transform: translateY(115vh) rotate(360deg) translateX(35px); opacity: 0; }
+        }
+
+        /* Rising Pink Balloons */
+        .balloon {
+            position: fixed;
+            bottom: -120px;
+            z-index: 45;
+            pointer-events: none;
+            animation: floatBalloon 4.2s ease-out forwards;
+        }
+        @keyframes floatBalloon {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-130vh) scale(1.1); opacity: 0; }
+        }
+
+        /* 3D Wax-Sealed Envelope */
+        .envelope-scene {
+            perspective: 1100px;
+        }
+        .envelope-wrapper {
+            position: relative;
+            width: 310px;
+            height: 210px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease;
+        }
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 360px;
+                height: 240px;
+            }
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #fbcfe8, #f9a8d4);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px -10px rgba(225, 29, 72, 0.28);
+            z-index: 1;
+        }
+        .letter-peek {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            height: 170px;
+            background: #fffdfb;
+            border-radius: 12px;
+            border: 1px solid #fecdd3;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 18px;
+        }
+        .envelope-wrapper.open .letter-peek {
+            transform: translateY(-78px);
+            z-index: 4;
+        }
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 0 210px 360px;
+            border-color: transparent transparent #f472b6 transparent;
+        }
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 210px 0 0 360px;
+            border-color: transparent transparent transparent #ec4899;
+            opacity: 0.88;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 125px;
+            background: linear-gradient(180deg, #db2777, #f43f5e);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.65s ease, z-index 0.3s;
+            z-index: 5;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 88px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe4e6, #be123c);
+            box-shadow: 0 6px 16px rgba(136, 19, 55, 0.45), inset 0 2px 4px rgba(255,255,255,0.6);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Envelope Fly Away Animation */
+        @keyframes flyAwayEnvelope {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+            30% { transform: translate(-15px, 15px) rotate(-6deg) scale(1.04); opacity: 1; }
+            100% { transform: translate(120vw, -110vh) rotate(28deg) scale(0.35); opacity: 0; }
+        }
+        .fly-away {
+            animation: flyAwayEnvelope 1.6s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards !important;
+            pointer-events: none;
+        }
+
+        @keyframes paperZoomIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(40px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .paper-modal-enter {
+            animation: paperZoomIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .pink-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 113, 133, 0.28);
+            box-shadow: 0 12px 32px -8px rgba(244, 63, 94, 0.14);
+        }
+    </style>
+</head>
+<body id="mainBody" class="relative">
+
+    <!-- Floating Rose Petals -->
+    <div id="petalsContainer" aria-hidden="true"></div>
+
+    <!-- Top Cute Header -->
+    <header class="relative z-20 max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-rose-200 shadow-sm text-xs sm:text-sm font-extrabold text-rose-700">
+            <span>🌸</span>
+            <span>SARRA • CHAPTER 17</span>
+        </div>
+
+        <button id="musicToggleBtn" onclick="toggleMusicBox()" class="px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-rose-200 shadow-sm text-xs font-bold text-rose-700 flex items-center gap-1.5 transition active:scale-95">
+            <span id="musicIcon">🎶</span>
+            <span id="musicText">Music On</span>
+        </button>
+    </header>
+
+    <!-- Plays audio directly from your birthday.mp4 video file placed next to the HTML file -->
+    <video id="customBirthdayMedia" src="birthday.mp4" loop playsinline preload="auto" class="hidden"></video>
+
+    <main class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-10 space-y-10">
+
+        <!-- =========================================================================
+             1. SMART MIDNIGHT COUNTDOWN (Counts down to 12:00 AM, then celebrates 17!)
+        ========================================================================== -->
+        <section class="pink-glass rounded-3xl p-5 sm:p-8 text-center space-y-5 relative overflow-hidden">
+            <div id="counterBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">
+                <span>⏳</span>
+                <span id="counterBadgeText">Countdown to 12:00 AM • Chapter 17</span>
+                <span>🌸</span>
+            </div>
+
+            <h1 id="heroTitle" class="text-2xl sm:text-4xl font-extrabold text-rose-900 leading-tight">
+                Almost Midnight, Sarra... ✨
+            </h1>
+
+            <!-- Countdown / Live Age Boxes -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3 pt-1">
+                <div class="rounded-2xl bg-gradient-to-b from-rose-500 to-pink-600 text-white p-3 shadow-md">
+                    <span id="cntYears" class="text-2xl sm:text-3xl font-extrabold block">16</span>
+                    <span class="text-[11px] sm:text-xs font-bold opacity-90">Years</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-rose-200 p-3 shadow-sm">
+                    <span id="cntMonths" class="text-2xl sm:text-3xl font-extrabold text-rose-600 block">11</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-rose-800">Months</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-rose-200 p-3 shadow-sm">
+                    <span id="cntDays" class="text-2xl sm:text-3xl font-extrabold text-rose-600 block">00</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-rose-800">Days</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-rose-200 p-3 shadow-sm">
+                    <span id="cntHours" class="text-2xl sm:text-3xl font-extrabold text-pink-600 block">00</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-rose-800">Hours</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-rose-200 p-3 shadow-sm">
+                    <span id="cntMinutes" class="text-2xl sm:text-3xl font-extrabold text-pink-600 block">00</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-rose-800">Minutes</span>
+                </div>
+                <div class="rounded-2xl bg-rose-50 border border-rose-300 p-3 shadow-sm">
+                    <span id="cntSeconds" class="text-2xl sm:text-3xl font-extrabold text-rose-600 block">00</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-rose-800">Seconds</span>
+                </div>
+            </div>
+
+            <p id="counterSubtext" class="text-xs sm:text-sm font-semibold text-rose-700">
+                Wait for the clock to strike 12:00 AM... 🎀
+            </p>
+        </section>
+
+        <!-- =========================================================================
+             2. WAX-SEALED INTERACTIVE ENVELOPE
+        ========================================================================== -->
+        <section id="envelopeSection" class="py-4 sm:py-6 text-center space-y-6">
+            <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/85 border border-rose-200 text-xs font-bold text-rose-600">
+                    💌 A Personal Note For You
+                </span>
+                <h2 id="envelopeInstruction" class="text-lg sm:text-xl font-extrabold text-rose-900">
+                    Tap the wax seal to break it &amp; open the envelope ✨
+                </h2>
+            </div>
+
+            <div class="envelope-scene pt-10 pb-4">
+                <div id="envelopeBox" onclick="handleEnvelopeClick()" class="envelope-wrapper" role="button" tabindex="0" aria-label="Birthday Letter Envelope">
+                    <div class="envelope-back"></div>
+
+                    <div id="letterPeek" class="letter-peek">
+                        <span class="text-xs font-extrabold text-rose-500">🌸 For Sarra 🌸</span>
+                        <span class="text-[11px] text-rose-400 mt-1">Tap the letter to pull it out &amp; read</span>
+                        <div class="w-3/4 h-1.5 bg-rose-100 rounded-full mt-3"></div>
+                        <div class="w-1/2 h-1.5 bg-rose-100 rounded-full mt-2"></div>
+                    </div>
+
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">🏍️</div>
+                </div>
+            </div>
+
+            <div id="recallWrapper" class="hidden pt-2">
+                <p class="text-sm font-bold text-rose-700 mb-3">Your letter flew away into your 17th year 🕊️✨</p>
+                <button onclick="recallEnvelope()" class="px-5 py-2.5 rounded-full bg-white hover:bg-rose-50 border border-rose-300 text-xs sm:text-sm font-extrabold text-rose-700 shadow-sm transition active:scale-95">
+                    💌 Bring the letter back
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             3. BOUQUET OF 17 ROSES (Quranic Verses & Sincere Duas)
+        ========================================================================== -->
+        <section class="max-w-2xl mx-auto">
+            <div class="pink-glass rounded-3xl p-6 sm:p-7 space-y-4 text-center">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-rose-900">🌹 Bouquet of 17 Roses</h3>
+                    <span class="text-xs font-bold text-rose-500">Tap each rose</span>
+                </div>
+                <p class="text-xs sm:text-sm text-rose-700/85">
+                    17 roses for your 17 years — each one holds a Quranic verse or a sincere Dua for you:
+                </p>
+                <div id="rosesGrid" class="flex flex-wrap justify-center gap-2.5 pt-1"></div>
+                <div id="roseMessageBox" class="rounded-2xl bg-rose-50/95 border border-rose-200 p-4 text-center space-y-1.5 min-h-[86px] flex flex-col items-center justify-center">
+                    <span class="text-xs sm:text-sm font-bold text-rose-800">Pick any rose from the bouquet to bloom ✨</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         LOCK OVERLAY (Active when ENABLE_MIDNIGHT_LOCK = true & before 12:00 AM)
+    ========================================================================== -->
+    <div id="midnightLockOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/75 backdrop-blur-xl p-4 text-center">
+        <div class="max-w-md w-full rounded-3xl bg-white/95 border-2 border-rose-300 p-7 sm:p-8 shadow-2xl space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 border border-rose-300 flex items-center justify-center text-3xl shadow-inner">
+                🔒
+            </div>
+            <div class="space-y-1.5">
+                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold uppercase tracking-wider">
+                    Locked Until 12:00 AM
+                </span>
+                <h2 class="text-2xl font-extrabold text-rose-900 pt-1">Patience, Sarra... ✨</h2>
+                <p class="text-xs sm:text-sm text-rose-700 font-medium">
+                    Your birthday surprise unlocks automatically at midnight!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 pt-1">
+                <div class="rounded-2xl bg-rose-50 border border-rose-200 p-2.5">
+                    <span id="lockDays" class="text-xl font-extrabold text-rose-600 block">00</span>
+                    <span class="text-[10px] font-bold text-rose-800">Days</span>
+                </div>
+                <div class="rounded-2xl bg-rose-50 border border-rose-200 p-2.5">
+                    <span id="lockHours" class="text-xl font-extrabold text-rose-600 block">00</span>
+                    <span class="text-[10px] font-bold text-rose-800">Hours</span>
+                </div>
+                <div class="rounded-2xl bg-rose-50 border border-rose-200 p-2.5">
+                    <span id="lockMinutes" class="text-xl font-extrabold text-pink-600 block">00</span>
+                    <span class="text-[10px] font-bold text-rose-800">Min</span>
+                </div>
+                <div class="rounded-2xl bg-rose-100 border border-rose-300 p-2.5">
+                    <span id="lockSeconds" class="text-xl font-extrabold text-rose-700 block">00</span>
+                    <span class="text-[10px] font-bold text-rose-800">Sec</span>
+                </div>
+            </div>
+
+            <p class="text-xs font-bold text-rose-500">🌸 Stay right here until the clock hits 00:00 🌸</p>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         OPENED LETTER MODAL (Original Arabic Message + Cute English Toggle)
+    ========================================================================== -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/55 backdrop-blur-sm p-4">
+        <div class="paper-modal-enter relative w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[#fffdfb] border-2 border-rose-200 p-6 sm:p-8 shadow-2xl space-y-5">
+
+            <!-- Top Bar: Cute Small English Translate Button + Close Button -->
+            <div class="flex items-center justify-between gap-2 border-b border-rose-100 pb-3">
+                <button id="translateBtn" onclick="toggleLetterLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100 hover:bg-pink-200 border border-pink-300 text-xs font-extrabold text-rose-700 shadow-sm transition active:scale-95">
+                    <span>🌸</span>
+                    <span id="translateBtnLabel">English</span>
+                </button>
+
+                <span class="text-xs font-bold text-rose-400">✨ For Sarra ✨</span>
+
+                <button onclick="closeLetterAndFly()" class="px-3 py-1 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+                    Close ✕
+                </button>
+            </div>
+
+            <!-- Original Algerian Arabic Message -->
+            <div id="arabicLetterText" dir="rtl" class="font-ar text-right text-sm sm:text-base text-rose-950 font-semibold leading-loose space-y-3">
+                <p>
+                    عيد ميلاد سعيد وكل عام ونتي بخير وإن شاء الله 100 سنة 🎂🌸
+                </p>
+                <p>
+                    وقاع لي فات عليك ولي عياك ولي تعبتي عليه تلقاي عليه نتيجة، علابالي كي تفوتي وقت صعيب من ضغط وعيا وبغيا تفرحي وخايفة وقاع مشاعر مخلطينلك... بغيت نقلك بلي والله لا هادا تعب تاعك ولخوف ماغادي يروح غير هاك وغادي تدي كيما راكي متمنيا، ومازال نجاحات أكثر، ما هادا غير لبدية ونشالله تفرحي في حياتك ونتمنالك كل خير.
+                </p>
+                <p>
+                    وصحيتيي بزاااف بزااف على قاع شا تعلمت منك وديت فايدة منك، ووالله لا نتي انسانة فري ناس ملاح غير تبانلك بلي لا متقديش تكوني متسامحة ومنيش عارف، ديك هدرة غير زيادة وكي نشوفك هاك تهدري والله منبغيش غير ناقرك وصاي وخطرات نخلطوها باينا، والله لا فوتنا وقت شباب في رحبا.
+                </p>
+                <p>
+                    وعلبلي ني غير نشكل فلهدرة، اقسم بالله بلك جامي تلفتلي كيما تلفتلي اصلا شا نديرلك ليوم، يااربي تفرحك هاد حاجا لي والله لا تستاهلي ما خير منها، وكيما قلتي ميساج مخلبط بلعربية من عندي خير من ميساج بالدكاء اصطناعي 😄✨
+                </p>
+            </div>
+
+            <!-- English Translation of Your Exact Message -->
+            <div id="englishLetterText" dir="ltr" class="hidden text-left text-sm sm:text-base text-rose-950 font-medium leading-relaxed space-y-3">
+                <p class="font-bold text-rose-700">
+                    Happy Birthday, wishing you all the best and may you live to be 100! 🎂🌸
+                </p>
+                <p>
+                    Everything you’ve been through, everything that exhausted you, and everything you worked so hard for will pay off. I know you're going through a tough time full of pressure and fatigue—wanting to be happy, feeling scared, with all kinds of mixed emotions. I just want to tell you that, honestly, all your hard work and fear won't go to waste; you will achieve everything you're wishing for. There are still many more successes ahead—this is only the beginning. I truly hope you find happiness in your life and I wish you nothing but the best.
+                </p>
+                <p>
+                    Thank you so, so much for everything I’ve learned from you and gained from knowing you. You are genuinely such a good-hearted person—it’s only in your head that you think you can't be forgiving or whatever, all that talk is completely unnecessary. Whenever I hear you talk like that, I honestly don't like it—I just tease you about it, and sure, sometimes we mess things up, but we truly spent great times together.
+                </p>
+                <p>
+                    I know I'm just rambling here—I swear I’ve probably never been as at a loss for words as I am today trying to figure out what to make for you. I really hope this makes you happy, though you honestly deserve way better than this. And just like you said, a messy message in Arabic written by me is way better than an AI message 😄✨
+                </p>
+            </div>
+
+            <div class="pt-3 border-t border-rose-100 text-center">
+                <button onclick="closeLetterAndFly()" class="w-full sm:w-auto px-6 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+                    Fold back into envelope 💌
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           LOCK SETTING: Locked until midnight (12:00 AM)
+        ========================================================================= */
+        const ENABLE_MIDNIGHT_LOCK = true;
+
+        /* =========================================================================
+           1. FLOATING ROSE PETALS
+        ========================================================================= */
+        function createFloatingPetals() {
+            const container = document.getElementById('petalsContainer');
+            const petals = ['🌸', '🌷', '💮', '🌺', '✨'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'petal';
+                el.textContent = petals[i % petals.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (14 + Math.random() * 14) + 'px';
+                el.style.animationDuration = (7 + Math.random() * 8) + 's';
+                el.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        /* =========================================================================
+           2. SMART MIDNIGHT COUNTDOWN (11:59 PM -> 12:00 AM CELEBRATION!)
+        ========================================================================= */
+        // Target: December 1, 2026 at 00:00:00 (Midnight tonight!)
+        const birthdayMidnight = new Date(2026, 11, 1, 0, 0, 0);
+        let celebrationTriggered = false;
+
+        function triggerMidnightCelebration() {
+            if (celebrationTriggered) return;
+            celebrationTriggered = true;
+
+            // Vibrate screen for 3 seconds right at 12:00 AM!
+            const body = document.getElementById('mainBody');
+            body.classList.add('vibrating');
+            if (navigator.vibrate) {
+                try { navigator.vibrate([150, 60, 150, 60, 250]); } catch (e) {}
+            }
+
+            // Update Hero text to Happy 17th Birthday!
+            document.getElementById('counterBadgeText').textContent = 'It’s Officially Midnight • Welcome to 17!';
+            document.getElementById('heroTitle').textContent = 'Happy 17th Birthday, Sarra! 🎂✨';
+            document.getElementById('counterSubtext').textContent = 'Your 17th chapter has officially begun 🌸';
+
+            // After 3 seconds of vibrating, stop vibration and burst balloons & confetti
+            setTimeout(() => {
+                body.classList.remove('vibrating');
+
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 110,
+                        spread: 80,
+                        origin: { y: 0.6 },
+                        colors: ['#f43f5e', '#ec4899', '#fb7185', '#fbcfe8', '#fbbf24']
+                    });
+                }
+
+                const balloonEmojis = ['🎈', '🩷', '🎈', '🌸', '🎈'];
+                for (let i = 0; i < 16; i++) {
+                    const b = document.createElement('div');
+                    b.className = 'balloon';
+                    b.textContent = balloonEmojis[i % balloonEmojis.length];
+                    b.style.left = (5 + Math.random() * 90) + 'vw';
+                    b.style.fontSize = (28 + Math.random() * 18) + 'px';
+                    b.style.animationDuration = (3.2 + Math.random() * 2) + 's';
+                    b.style.animationDelay = (Math.random() * 0.5) + 's';
+                    document.body.appendChild(b);
+                    setTimeout(() => b.remove(), 5500);
+                }
+            }, 3000);
+        }
+
+        function updateSmartClock() {
+            const now = new Date();
+            const diff = birthdayMidnight - now;
+            const lockOverlay = document.getElementById('midnightLockOverlay');
+
+            if (diff > 0) {
+                // BEFORE 12:00 AM: Countdown to Midnight!
+                const totalSec = Math.floor(diff / 1000);
+                const days = Math.floor(totalSec / 86400);
+                const hours = Math.floor((totalSec % 86400) / 3600);
+                const minutes = Math.floor((totalSec % 3600) / 60);
+                const seconds = totalSec % 60;
+
+                document.getElementById('cntYears').textContent = '16';
+                document.getElementById('cntMonths').textContent = '00';
+                document.getElementById('cntDays').textContent = String(days).padStart(2, '0');
+                document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+
+                // Update lock screen numbers if lock mode is enabled
+                if (ENABLE_MIDNIGHT_LOCK && lockOverlay) {
+                    lockOverlay.classList.remove('hidden');
+                    lockOverlay.classList.add('flex');
+                    document.getElementById('lockDays').textContent = String(days).padStart(2, '0');
+                    document.getElementById('lockHours').textContent = String(hours).padStart(2, '0');
+                    document.getElementById('lockMinutes').textContent = String(minutes).padStart(2, '0');
+                    document.getElementById('lockSeconds').textContent = String(seconds).padStart(2, '0');
+                }
+
+                // Gentle anticipation pulse in the last 10 seconds before 12:00
+                if (totalSec <= 10) {
+                    document.getElementById('counterSubtext').textContent = `Get ready... ${seconds} seconds left! ✨`;
+                }
+            } else {
+                // AT OR AFTER 12:00 AM: Unlock automatically & start 17th celebration!
+                if (lockOverlay && !lockOverlay.classList.contains('hidden')) {
+                    lockOverlay.classList.add('hidden');
+                    lockOverlay.classList.remove('flex');
+                }
+
+                if (!celebrationTriggered) {
+                    triggerMidnightCelebration();
+                }
+
+                // Live age counter since midnight (17 years old!)
+                const elapsedSec = Math.floor(Math.abs(diff) / 1000);
+                const days = Math.floor(elapsedSec / 86400);
+                const hours = Math.floor((elapsedSec % 86400) / 3600);
+                const minutes = Math.floor((elapsedSec % 3600) / 60);
+                const seconds = elapsedSec % 60;
+
+                document.getElementById('cntYears').textContent = '17';
+                document.getElementById('cntMonths').textContent = '00';
+                document.getElementById('cntDays').textContent = String(days).padStart(2, '0');
+                document.getElementById('cntHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cntMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cntSeconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        /* =========================================================================
+           3. WAX-SEALED ENVELOPE INTERACTION
+        ========================================================================= */
+        let envelopeStep = 0;
+
+        function handleEnvelopeClick() {
+            const env = document.getElementById('envelopeBox');
+            const instruction = document.getElementById('envelopeInstruction');
+
+            if (envelopeStep === 0) {
+                envelopeStep = 1;
+                env.classList.add('open');
+                instruction.textContent = 'Now tap the letter peeking out to read it 💌';
+            } else if (envelopeStep === 1) {
+                openLetterModal();
+            }
+        }
+
+        function openLetterModal() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLetterAndFly() {
+            const modal = document.getElementById('letterModal');
+            const env = document.getElementById('envelopeBox');
+            const instruction = document.getElementById('envelopeInstruction');
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            env.classList.remove('open');
+            instruction.textContent = 'Sealing the envelope... ✨';
+
+            setTimeout(() => {
+                env.classList.add('fly-away');
+                instruction.classList.add('opacity-0');
+            }, 650);
+
+            setTimeout(() => {
+                env.classList.add('hidden');
+                document.getElementById('recallWrapper').classList.remove('hidden');
+            }, 2200);
+        }
+
+        function recallEnvelope() {
+            const env = document.getElementById('envelopeBox');
+            const instruction = document.getElementById('envelopeInstruction');
+            envelopeStep = 0;
+            env.classList.remove('hidden', 'fly-away', 'open');
+            instruction.classList.remove('opacity-0');
+            instruction.textContent = 'Tap the wax seal to break it & open the envelope ✨';
+            document.getElementById('recallWrapper').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           4. LETTER LANGUAGE TOGGLE (ARABIC <-> ENGLISH)
+        ========================================================================= */
+        let isEnglish = false;
+
+        function toggleLetterLanguage() {
+            isEnglish = !isEnglish;
+            const arDiv = document.getElementById('arabicLetterText');
+            const enDiv = document.getElementById('englishLetterText');
+            const label = document.getElementById('translateBtnLabel');
+
+            if (isEnglish) {
+                arDiv.classList.add('hidden');
+                enDiv.classList.remove('hidden');
+                label.textContent = 'عربي';
+            } else {
+                enDiv.classList.add('hidden');
+                arDiv.classList.remove('hidden');
+                label.textContent = 'English';
+            }
+        }
+
+        /* =========================================================================
+           5. BOUQUET OF 17 ROSES (QURANIC VERSES & SINCERE DUAS)
+        ========================================================================= */
+        const roseBlessings = [
+            {
+                ar: "🎓 نشالله تجيبي لباك بمعدل يفرحك ويفرح والديك يا رب!",
+                en: "Rose #1: May you pass your Baccalaureate with flying colors!"
+            },
+            {
+                ar: "﴿ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴾ — سورة الضحى",
+                en: "Rose #2: 'And your Lord is going to give you, and you will be satisfied.' (Quran 93:5)"
+            },
+            {
+                ar: "﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾ — سورة الشرح",
+                en: "Rose #3: 'For indeed, with hardship will be ease.' (Quran 94:5-6)"
+            },
+            {
+                ar: "﴿ رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ﴾ — سورة طه",
+                en: "Rose #4: 'My Lord, expand for me my breast and ease for me my task.' (Quran 20:25-26)"
+            },
+            {
+                ar: "🕋 نشالله تروحي عمرة وتزوري بيت الله الحرام وتدعي بكل ما في قلبك!",
+                en: "Rose #5: May Allah bless you with a trip to Umrah soon!"
+            },
+            {
+                ar: "﴿ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ﴾ — سورة الطلاق",
+                en: "Rose #6: 'And whoever relies upon Allah – then He is sufficient for him.' (Quran 65:3)"
+            },
+            {
+                ar: "﴿ لَا تَدْرِي لَعَلَّ اللَّهَ يُحْدِثُ بَعْدَ ذَٰلِكَ أَمْرًا ﴾ — سورة الطلاق",
+                en: "Rose #7: 'You know not; perhaps Allah will bring about after that a [different] matter.' (Quran 65:1)"
+            },
+            {
+                ar: "🤲 اللهم ارزقها راحة البال، وصفاء القلب، وطمأنينة لا تزول.",
+                en: "Rose #8: May Allah grant you endless peace of mind and serenity."
+            },
+            {
+                ar: "﴿ ادْعُونِي أَسْتَجِبْ لَكُمْ ﴾ — سورة غافر",
+                en: "Rose #9: 'Call upon Me; I will respond to you.' (Quran 40:60)"
+            },
+            {
+                ar: "﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾ — سورة طه",
+                en: "Rose #10: 'And say, My Lord, increase me in knowledge.' (Quran 20:114)"
+            },
+            {
+                ar: "🤲 اللهم وفقها في دراستها وسهّل عليها كل صعب وبارك لها في وقتها.",
+                en: "Rose #11: May Allah make every difficult exam easy for you."
+            },
+            {
+                ar: "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾ — سورة البقرة",
+                en: "Rose #12: 'Indeed, Allah is with the patient.' (Quran 2:153)"
+            },
+            {
+                ar: "﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً ﴾ — سورة البقرة",
+                en: "Rose #13: 'Our Lord, give us in this world that which is good and in the Hereafter that which is good.' (Quran 2:201)"
+            },
+            {
+                ar: "🤲 اللهم احفظها بعينك التي لا تنام وأبعد عنها كل همّ وحزن.",
+                en: "Rose #14: May Allah protect you and keep all sadness away from you."
+            },
+            {
+                ar: "﴿ وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ ﴾ — سورة الحديد",
+                en: "Rose #15: 'And He is with you wherever you are.' (Quran 57:4)"
+            },
+            {
+                ar: "🤲 اللهم اجعل عامها السابع عشر عام جبر خاطر وفرحة كبيرة.",
+                en: "Rose #16: May your 17th year bring you deep joy and fulfilled prayers."
+            },
+            {
+                ar: "🏍️ نشالله تشري موطو لي راكي متمنيتها وتسوقيها بكل فرح وسعادة!",
+                en: "Rose #17: May you get the motorcycle you've always dreamed of and ride it with joy and happiness!"
+            }
+        ];
+
+        function initRosesGarden() {
+            const grid = document.getElementById('rosesGrid');
+            grid.innerHTML = roseBlessings.map((_, index) => `
+                <button onclick="openRose(${index}, this)" class="relative w-10 h-10 rounded-full bg-rose-100/85 hover:bg-rose-200 border border-rose-300 flex items-center justify-center text-lg shadow-sm transition transform hover:scale-110 active:scale-95" title="Rose #${index + 1}">
+                    <span>🌹</span>
+                    <span class="absolute -bottom-1 -right-1 text-[9px] font-extrabold bg-white text-rose-700 px-1 rounded-full border border-rose-200">${index + 1}</span>
+                </button>
+            `).join('');
+        }
+
+        function openRose(idx, btn) {
+            const box = document.getElementById('roseMessageBox');
+            const item = roseBlessings[idx];
+            box.innerHTML = `
+                <p dir="rtl" class="font-ar text-sm sm:text-base font-bold text-rose-900 leading-relaxed">${item.ar}</p>
+                <p class="text-[11px] font-semibold text-rose-600">${item.en}</p>
+            `;
+            btn.querySelector('span').textContent = '🌸';
+            btn.classList.add('bg-pink-200', 'ring-2', 'ring-rose-400');
+        }
+
+        /* =========================================================================
+           6. AUTO-START MUSIC (Supports 'birthday.mp4' + Built-in Synth Fallback)
+        ========================================================================= */
+        let musicPlaying = false;
+        let musicPart = null;
+        let useCustomFile = true;
+
+        async function startBirthdayMusic() {
+            if (musicPlaying) return;
+            const textEl = document.getElementById('musicText');
+            const iconEl = document.getElementById('musicIcon');
+            const customMedia = document.getElementById('customBirthdayMedia');
+
+            // 1. Try playing audio from 'birthday.mp4' if placed next to the HTML file
+            if (useCustomFile && customMedia) {
+                try {
+                    customMedia.muted = false;
+                    customMedia.volume = 0.75;
+                    await customMedia.play();
+                    musicPlaying = true;
+                    textEl.textContent = 'Pause Music';
+                    iconEl.textContent = '🎶';
+                    return;
+                } catch (err) {
+                    if (customMedia.error) {
+                        useCustomFile = false;
+                    }
+                }
+            }
+
+            // 2. Built-in Happy Birthday Music Box (Tone.js)
+            try {
+                await Tone.start();
+                if (!musicPart) {
+                    const synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.08, decay: 0.4, sustain: 0.2, release: 1.4 }
+                    }).toDestination();
+                    synth.volume.value = -12;
+
+                    const melody = [
+                        { time: '0:0', note: 'C5', dur: '8n' },
+                        { time: '0:1', note: 'C5', dur: '8n' },
+                        { time: '0:2', note: 'D5', dur: '4n' },
+                        { time: '1:0', note: 'C5', dur: '4n' },
+                        { time: '1:2', note: 'F5', dur: '4n' },
+                        { time: '2:0', note: 'E5', dur: '2n' },
+                        { time: '3:0', note: 'C5', dur: '8n' },
+                        { time: '3:1', note: 'C5', dur: '8n' },
+                        { time: '3:2', note: 'D5', dur: '4n' },
+                        { time: '4:0', note: 'C5', dur: '4n' },
+                        { time: '4:2', note: 'G5', dur: '4n' },
+                        { time: '5:0', note: 'F5', dur: '2n' }
+                    ];
+                    musicPart = new Tone.Part((time, val) => {
+                        synth.triggerAttackRelease(val.note, val.dur, time);
+                    }, melody);
+                    musicPart.loop = true;
+                    musicPart.loopEnd = '6m';
+                }
+                musicPart.start(0);
+                Tone.Transport.bpm.value = 95;
+                Tone.Transport.start();
+                musicPlaying = true;
+                textEl.textContent = 'Pause Music';
+                iconEl.textContent = '🎶';
+            } catch (e) {}
+        }
+
+        async function toggleMusicBox() {
+            const textEl = document.getElementById('musicText');
+            const iconEl = document.getElementById('musicIcon');
+            const customMedia = document.getElementById('customBirthdayMedia');
+
+            if (musicPlaying) {
+                if (customMedia && !customMedia.paused) customMedia.pause();
+                if (musicPart) musicPart.stop();
+                Tone.Transport.stop();
+                musicPlaying = false;
+                textEl.textContent = 'Play Music';
+                iconEl.textContent = '🎵';
+            } else {
+                await startBirthdayMusic();
+            }
+        }
+
+        /* =========================================================================
+           7. INITIALIZATION
+        ========================================================================= */
+        window.onload = function () {
+            createFloatingPetals();
+            initRosesGarden();
+            updateSmartClock();
+            setInterval(updateSmartClock, 1000);
+
+            // Auto-play birthday.mp4 or fallback synth on first touch/click anywhere
+            const autoStartOnInteraction = () => {
+                startBirthdayMusic();
+                document.removeEventListener('click', autoStartOnInteraction);
+                document.removeEventListener('touchstart', autoStartOnInteraction);
+            };
+            document.addEventListener('click', autoStartOnInteraction, { once: true });
+            document.addEventListener('touchstart', autoStartOnInteraction, { once: true });
+        };
+    </script>
+</body>
+</html>
